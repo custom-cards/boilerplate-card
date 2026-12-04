@@ -1,6 +1,6 @@
 import { LitElement, html, TemplateResult, css, PropertyValues, CSSResultGroup } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { HassEntity } from 'home-assistant-js-websocket';
+import { HassEntityState } from 'home-assistant-js-websocket';
 import {
   HomeAssistant, // The main hass object — passed down from HA on every state change
   hasConfigOrEntityChanged, // Utility: returns true only when config or the tracked entity changed
@@ -242,7 +242,7 @@ export class BoilerplateCard extends LitElement {
     `;
   }
 
-  private _renderBadge(stateObj: HassEntity): TemplateResult {
+  private _renderBadge(stateObj: HassEntityState): TemplateResult {
     const accentColor = this.config.accent_color;
     const inlineStyle = accentColor
       ? `--card-accent-color: rgb(${accentColor[0]},${accentColor[1]},${accentColor[2]});`
@@ -266,7 +266,7 @@ export class BoilerplateCard extends LitElement {
   // _renderContent separates layout logic from the main render() method.
   // Splitting complex templates into private helper methods keeps render()
   // readable at a glance. Each helper should have a single responsibility.
-  private _renderContent(stateObj: HassEntity): TemplateResult {
+  private _renderContent(stateObj: HassEntityState): TemplateResult {
     const isHorizontal = this.config.layout === 'horizontal';
     const isMinimal = this.config.card_style === 'minimal';
 
@@ -414,7 +414,7 @@ export class BoilerplateCard extends LitElement {
   //
   // TODO: Replace `importantAttrs` with the attributes relevant to your card's
   // domain, or make the list configurable via `config.attribute_config`.
-  private _renderAttributes(stateObj: HassEntity, limit = 3): TemplateResult {
+  private _renderAttributes(stateObj: HassEntityState, limit = 3): TemplateResult {
     if (limit === 0) return html``;
     // TODO: Adjust this list to match the attributes your card cares about.
     const importantAttrs = ['battery_level', 'temperature', 'humidity', 'brightness', 'volume_level'];
@@ -452,7 +452,7 @@ export class BoilerplateCard extends LitElement {
   //   4. `_handleDemoServiceCall` — creates a persistent notification via service call
   //
   // TODO: Remove or replace this method with the controls your card actually needs.
-  private _renderActionButtons(stateObj: HassEntity): TemplateResult {
+  private _renderActionButtons(stateObj: HassEntityState): TemplateResult {
     return html`
       <div class="action-buttons">
         <div class="action-section">
@@ -496,7 +496,7 @@ export class BoilerplateCard extends LitElement {
     `;
   }
 
-  private _renderDomainSpecificButtons(stateObj: HassEntity): TemplateResult {
+  private _renderDomainSpecificButtons(stateObj: HassEntityState): TemplateResult {
     const domain = stateObj.entity_id.split('.')[0];
 
     switch (domain) {
