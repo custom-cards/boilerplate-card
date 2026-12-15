@@ -3,9 +3,10 @@
 A community-driven boilerplate of best practices for Home Assistant Lovelace custom cards.
 
 [![GitHub Release][releases-shield]][releases]
-[![License][license-shield]](LICENSE.md)
+[![License][license-shield]](LICENSE)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg?style=for-the-badge)](https://github.com/custom-components/hacs)
 [![GitHub Activity][commits-shield]][commits]
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=boilerplate-card&category=plugin)
 
 ---
 
@@ -26,12 +27,19 @@ This project is a fully-featured starting point for building your own custom Lov
 
 ## Installation
 
-### HACS (recommended)
+Since Home Assistant 2026.11, HACS ships with Home Assistant as the **Marketplace** (Settings → Marketplace). It installs the card and registers the dashboard resource for you, so the steps below are for GitHub readers.
 
-1. Open HACS in your Home Assistant instance.
-2. Go to **Frontend** → **+ Explore & Download Repositories**.
-3. Search for **Boilerplate Card** and click **Download**.
-4. Refresh your browser.
+<!-- ha-marketplace:exclude-start -->
+
+### Marketplace / HACS (recommended)
+
+1. Open **Settings** → **Marketplace** on Home Assistant 2026.11 or later, or open HACS on an older version.
+2. Search for **Boilerplate Card** and select it.
+3. Select **Download**, then reload your browser.
+
+You can also open this repository straight from your own instance:
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=boilerplate-card&category=plugin)
 
 ### Manual
 
@@ -44,6 +52,8 @@ resources:
   - url: /local/boilerplate-card.js
     type: module
 ```
+
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
@@ -280,6 +290,19 @@ private _handleAction(ev: ActionHandlerEvent): void {
 1. Copy `src/localize/languages/en.json` to `src/localize/languages/<lang>.json`.
 2. Translate the values (keep all keys identical).
 3. Import and register the new translations in `src/localize/localize.ts`.
+
+### Publishing to the Marketplace
+
+The Marketplace and HACS read this repository as one item of type `plugin`:
+
+- `hacs.json` in the root with at least `name`. Legacy keys such as `render_readme` are ignored, so don't copy them.
+- The module is found by name. `boilerplate-card.js` matches the repository name, so `filename` is optional here.
+- It is looked for in the assets of the latest release first, then the repository root, then `dist`. The release workflow builds and uploads `dist/boilerplate-card.js` as a release asset, so every release carries its own build.
+- Do not set `content_in_root` to `true`: with it, release assets and `dist` are ignored.
+- GitHub needs a description, topics and issues enabled, and the README needs images — the catalog review checks all of these.
+- `.github/workflows/validate.yaml` runs `hacs/action` with `category: "plugin"`. The catalog requires it to pass with no `ignore` entries.
+- Publish a full GitHub release; a tag alone is not enough. Users see the release notes in their update entity.
+- For a multi-file build, attach a ZIP named like the JavaScript file (`boilerplate-card.zip`). That needs Home Assistant 2026.12, so keep the single-file build next to it.
 
 ### Contributing
 
