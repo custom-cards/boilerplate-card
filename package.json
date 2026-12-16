@@ -22,7 +22,7 @@
     "@lit-labs/observers": "2.0.2",
     "@lit-labs/virtualizer": "2.0.12",
     "custom-card-helpers": "2.0.0",
-    "home-assistant-js-websocket": "9.6.0",
+    "home-assistant-js-websocket": "9.9.0",
     "lit": "^3.3.2"
   },
   "devDependencies": {
