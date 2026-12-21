@@ -507,12 +507,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lit-labs/observers@npm:2.0.2":
-  version: 2.0.2
-  resolution: "@lit-labs/observers@npm:2.0.2"
+"@lit-labs/observers@npm:2.1.0":
+  version: 2.1.0
+  resolution: "@lit-labs/observers@npm:2.1.0"
   dependencies:
     "@lit/reactive-element": "npm:^1.0.0 || ^2.0.0"
-  checksum: 10c0/77099b1596bf053a3378abbd9ab0e0edb2ab2602de9aa86ed8e7238ea64803cc9c5c8fdd61f100d06ae11a187dbd5b8df4dafec7cbbd4066e4f6afb335a7c816
+  checksum: 10c0/251e90439fdf71e7642fb486d01951d51070d1aea2a0a598a44be85075f48360b5792057ad2f5884b10328f6334dedce66ae5bc6a30fe84ff3de399d9b78f42e
   languageName: node
   linkType: hard
 
@@ -1327,7 +1327,7 @@ __metadata:
     "@eslint/js": "npm:^10.0.1"
     "@lit-labs/context": "npm:0.5.1"
     "@lit-labs/motion": "npm:1.0.7"
-    "@lit-labs/observers": "npm:2.0.2"
+    "@lit-labs/observers": "npm:2.1.0"
     "@lit-labs/virtualizer": "npm:2.0.12"
     "@rollup/plugin-commonjs": "npm:^26.0.0"
     "@rollup/plugin-json": "npm:^6.1.0"
