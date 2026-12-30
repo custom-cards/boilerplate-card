@@ -55,7 +55,7 @@
     "rollup": "rollup -c"
   },
   "resolutions": {
-    "tar": "8.2.1",
+    "tar": "8.2.2",
     "glob": "14.0.6",
     "minimatch": "11.0.25",
     "serialize-javascript": "7.1.3",
