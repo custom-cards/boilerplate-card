@@ -33,7 +33,7 @@
     "@rollup/plugin-terser": "^0.4.4",
     "@rollup/plugin-typescript": "^11.1.0",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.0.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "esbuild": "^0.25.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
