@@ -1297,7 +1297,7 @@ __metadata:
     rollup: "npm:^4.20.0"
     rollup-plugin-css-only: "npm:^4.5.5"
     rollup-plugin-esbuild: "npm:^6.2.1"
-    rollup-plugin-serve: "npm:^3.0.0"
+    rollup-plugin-serve: "npm:^3.0.2"
     tslib: "npm:^2.9.1"
     typescript: "npm:^5.9.3"
   languageName: unknown
@@ -3263,13 +3263,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rollup-plugin-serve@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "rollup-plugin-serve@npm:3.0.0"
+"rollup-plugin-serve@npm:^3.0.2":
+  version: 3.0.2
+  resolution: "rollup-plugin-serve@npm:3.0.2"
   dependencies:
     mime: "npm:^4"
     opener: "npm:1"
-  checksum: 10c0/af6edefc294f22aa6e39b30e662982c2e99d92d9148de2a4e8e8fbf11ee96c71e080ff5ed59f613dcc602a69e8243090f804cd330214ee9bcf672c3d69dd94d6
+  checksum: 10c0/f80dbba5b2886bf0e8a8a4cbe8bacc404afa9c523eb6c5aeca12ef4fe057b293e5cea794ec4a6742cd74a1103429da641bb0cd0c1c674c789c730c5deb83d3ca
   languageName: node
   linkType: hard
 
